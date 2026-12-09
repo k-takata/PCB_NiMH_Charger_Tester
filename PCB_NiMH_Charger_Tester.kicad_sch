@@ -10500,7 +10500,7 @@
 	)
 	(symbol
 		(lib_id "Device:Thermistor_NTC")
-		(at 92.71 171.45 0)
+		(at 92.71 179.07 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10508,10 +10508,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "01baaed0-3c2e-418a-993b-1f70cc69e9fd")
 		(property "Reference" "TH2"
-			(at 95.25 170.4974 0)
+			(at 95.25 178.1174 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10522,7 +10521,7 @@
 			)
 		)
 		(property "Value" "NCP15XH103F03RC"
-			(at 95.25 173.0374 0)
+			(at 95.25 182.626 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10533,7 +10532,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 92.71 170.18 0)
+			(at 92.71 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10544,7 +10543,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 92.71 170.18 0)
+			(at 92.71 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10555,7 +10554,7 @@
 			)
 		)
 		(property "Description" "Temperature dependent resistor, negative temperature coefficient"
-			(at 92.71 171.45 0)
+			(at 92.71 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12175,7 +12174,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 92.71 179.07 180)
+		(at 92.71 171.45 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12186,7 +12185,7 @@
 		(fields_autoplaced yes)
 		(uuid "37e2f71c-0c53-48a1-807c-fe1cc0725e53")
 		(property "Reference" "R6"
-			(at 95.25 177.7999 0)
+			(at 95.25 170.1799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12197,7 +12196,7 @@
 			)
 		)
 		(property "Value" "51k 1%"
-			(at 95.25 180.3399 0)
+			(at 95.25 172.7199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12208,7 +12207,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 94.488 179.07 90)
+			(at 94.488 171.45 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12219,7 +12218,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 92.71 179.07 0)
+			(at 92.71 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12230,7 +12229,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 92.71 179.07 0)
+			(at 92.71 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15888,7 +15887,7 @@
 	)
 	(symbol
 		(lib_id "Device:Thermistor_NTC")
-		(at 45.72 171.45 0)
+		(at 45.72 179.07 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15896,10 +15895,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "8606760a-30e3-4bb4-8ac5-1e6f6ab06eb8")
 		(property "Reference" "TH1"
-			(at 48.26 170.4974 0)
+			(at 48.26 178.1174 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15910,7 +15908,7 @@
 			)
 		)
 		(property "Value" "NCP15XH103F03RC"
-			(at 48.26 173.0374 0)
+			(at 48.26 182.626 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15921,7 +15919,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric_Pad0.72x0.64mm_HandSolder"
-			(at 45.72 170.18 0)
+			(at 45.72 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15932,7 +15930,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 45.72 170.18 0)
+			(at 45.72 177.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15943,7 +15941,7 @@
 			)
 		)
 		(property "Description" "Temperature dependent resistor, negative temperature coefficient"
-			(at 45.72 171.45 0)
+			(at 45.72 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20241,7 +20239,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 45.72 179.07 180)
+		(at 45.72 171.45 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20252,7 +20250,7 @@
 		(fields_autoplaced yes)
 		(uuid "ec6e3e9c-36de-4251-ae62-e6f70f08c032")
 		(property "Reference" "R5"
-			(at 48.26 177.7999 0)
+			(at 48.26 170.1799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20263,7 +20261,7 @@
 			)
 		)
 		(property "Value" "51k 1%"
-			(at 48.26 180.3399 0)
+			(at 48.26 172.7199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20274,7 +20272,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 47.498 179.07 90)
+			(at 47.498 171.45 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20285,7 +20283,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 45.72 179.07 0)
+			(at 45.72 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20296,7 +20294,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 45.72 179.07 0)
+			(at 45.72 171.45 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
