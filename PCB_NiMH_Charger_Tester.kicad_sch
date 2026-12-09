@@ -12427,7 +12427,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "38c901f3-2970-4091-a135-bd61d7314766")
-		(property "Reference" "Q5"
+		(property "Reference" "Q2"
 			(at 245.11 87.6299 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12497,7 +12497,7 @@
 		(instances
 			(project "PCB_NiMH_Charger_Tester"
 				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
-					(reference "Q5")
+					(reference "Q2")
 					(unit 1)
 				)
 			)
@@ -13355,7 +13355,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "47244d89-b43f-45da-bd2e-f5c7a99d2f48")
-		(property "Reference" "Q6"
+		(property "Reference" "Q3"
 			(at 245.11 134.6199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13425,7 +13425,7 @@
 		(instances
 			(project "PCB_NiMH_Charger_Tester"
 				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
-					(reference "Q6")
+					(reference "Q3")
 					(unit 1)
 				)
 			)
@@ -20081,7 +20081,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e6867d47-add3-489b-bf6d-7e7634c548a6")
-		(property "Reference" "Q4"
+		(property "Reference" "Q1"
 			(at 198.12 132.0799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20151,7 +20151,7 @@
 		(instances
 			(project "PCB_NiMH_Charger_Tester"
 				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
-					(reference "Q4")
+					(reference "Q1")
 					(unit 1)
 				)
 			)
