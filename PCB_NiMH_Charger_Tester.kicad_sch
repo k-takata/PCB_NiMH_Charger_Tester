@@ -10124,7 +10124,7 @@
 		(fields_autoplaced yes)
 		(uuid "00251cfd-897c-4b23-8704-bf82903994bc")
 		(property "Reference" "R9"
-			(at 116.84 54.6101 0)
+			(at 116.84 52.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10134,8 +10134,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
-			(at 116.84 52.0701 0)
+		(property "Value" "47k"
+			(at 116.84 54.6099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12164,7 +12164,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k 1%"
+		(property "Value" "51k 1%"
 			(at 95.25 180.3399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12569,7 +12569,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "3b27ab6b-2603-4e02-a4c6-50b0524b1732")
 		(property "Reference" "L1"
 			(at 179.07 27.94 90)
@@ -12581,8 +12580,8 @@
 				)
 			)
 		)
-		(property "Value" "10μ"
-			(at 179.07 30.48 90)
+		(property "Value" "DFE322512F-4R7M"
+			(at 184.658 30.48 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12847,7 +12846,7 @@
 		(fields_autoplaced yes)
 		(uuid "41a04556-ba32-4ec2-ae8b-95572c2c8122")
 		(property "Reference" "R8"
-			(at 104.14 54.6101 0)
+			(at 104.14 52.0699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12857,8 +12856,8 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k"
-			(at 104.14 52.0701 0)
+		(property "Value" "22k"
+			(at 104.14 54.6099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20071,7 +20070,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10k 1%"
+		(property "Value" "51k 1%"
 			(at 48.26 180.3399 0)
 			(show_name no)
 			(do_not_autoplace no)
