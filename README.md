@@ -30,7 +30,7 @@ Rev. 1
 |---------------------------|----|------|------|
 |BT1                        |   1|      |[単3電池ボックス](https://akizukidenshi.com/catalog/g/g100308/)|
 |BT2                        |   1|      |[単4電池ボックス](https://akizukidenshi.com/catalog/g/g102670/)|
-|C1, C5, C8, C10-C12        |   6|0.1μF|MLCC, 1608M|
+|C1, C5, C8, C10-C13        |   7|0.1μF|MLCC, 1608M|
 |C2                         |   1|100μF|電解コンデンサー φ6.3|
 |C3, C4                     |   2| 10μF|MLCC, 1608M|
 |C6                         |   1| 22μF|MLCC, 2012M|
