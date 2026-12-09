@@ -30,7 +30,8 @@ Rev. 1
 |---------------------------|----|------|------|
 |BT1                        |   1|      |[単3電池ボックス](https://akizukidenshi.com/catalog/g/g100308/)|
 |BT2                        |   1|      |[単4電池ボックス](https://akizukidenshi.com/catalog/g/g102670/)|
-|C1, C5, C8, C10-C13        |   7|0.1μF|MLCC, 1608M|
+|C1, C5, C8, C10, C13       |   5|0.1μF|MLCC, 1608M|
+|C11, C12 (\*1)             |   2|0.1μF|MLCC, 1608M、温度センサー用|
 |C2                         |   1|100μF|電解コンデンサー φ6.3|
 |C3, C4                     |   2| 10μF|MLCC, 1608M|
 |C6                         |   1| 22μF|MLCC, 2012M|
@@ -41,7 +42,7 @@ Rev. 1
 |D4                         |   1|[OSG5DA51A5A](https://akizukidenshi.com/catalog/g/g114207/)|緑色LED (ミルキーレンズ)、放電表示LED|
 |F1                         |   1|  0.5A|[ポリヒューズ](https://akizukidenshi.com/catalog/g/g115300/)、3216M|
 |F2, F3                     |   2|  1.1A|ポリヒューズ、3216M|
-|J1 (\*1)                   |   1|      |[USB Type-Cコネクター 電源供給用](https://akizukidenshi.com/catalog/g/g116438/)または、[USB Type-Cコネクター](https://akizukidenshi.com/catalog/g/g114356/)|
+|J1 (\*2)                   |   1|      |[USB Type-Cコネクター 電源供給用](https://akizukidenshi.com/catalog/g/g116438/)または、[USB Type-Cコネクター](https://akizukidenshi.com/catalog/g/g114356/)|
 |J2                         |   1|      |ピンヘッダー 1x4、UPDI v2コネクター|
 |J3                         |   1|      |ピンヘッダー 1x6、シリアル通信用|
 |J4                         |   1|      |[ロープロファイルピンソケット](https://akizukidenshi.com/catalog/g/g100661/) 1x4、OLED接続用|
@@ -50,7 +51,7 @@ Rev. 1
 |Q2, Q3                     |   2|[SSM3J332R](https://akizukidenshi.com/catalog/g/g115985/)|PchパワーMOSFET、1.8V駆動、SOT-23|
 |R1, R2                     |   2|5.1kΩ|1608M|
 |R3, R4                     |   2|4.7kΩ|1608M|
-|R5, R6 (\*2)               |   2|51kΩ 1%|1608M、温度センサー用|
+|R5, R6 (\*1)               |   2|51kΩ 1%|1608M、温度センサー用|
 |R7                         |   1|  1kΩ|1608M|
 |R8 (\*3)                   |   1| 22kΩ|1608M、充電表示LED電流制限用 (4.7kΩ～47kΩ)|
 |R9 (\*3)                   |   1| 47kΩ|1608M、放電表示LED電流制限用 (4.7kΩ～47kΩ)|
@@ -69,17 +70,17 @@ Rev. 1
 |SW1                        |   1|[DTS-63-N-V-RED](https://akizukidenshi.com/catalog/g/g103646/)|タクトスイッチ (赤色)|
 |SW2                        |   1|[DTS-63-N-V-GRN](https://akizukidenshi.com/catalog/g/g103651/)|タクトスイッチ (緑色)|
 |SW3                        |   1|[DTS-63-N-V-BLU](https://akizukidenshi.com/catalog/g/g103649/)|タクトスイッチ (水色)|
-|TH1, TH2 (\*2)             |   2|[NCU03XH103F60RL](https://akizukidenshi.com/catalog/g/g131684/)|NTCサーミスター、1005M|
+|TH1, TH2 (\*1)             |   2|[NCU03XH103F60RL](https://akizukidenshi.com/catalog/g/g131684/)|NTCサーミスター、1005M|
 |U1                         |   1|[AVR64DD28-I/SP](https://akizukidenshi.com/catalog/g/g118314/)|AVRマイコン|
-|U2, U3 (\*2)               |   2|[MCP9700BT-E/TT](https://akizukidenshi.com/catalog/g/g130948/)|温度センサーIC、SOT-23|
+|U2, U3 (\*1)               |   2|[MCP9700BT-E/TT](https://akizukidenshi.com/catalog/g/g130948/)|温度センサーIC、SOT-23|
 |U4 (\*5)                   |   1|[TL431](https://akizukidenshi.com/catalog/g/g112018/)|シャントレギュレーター 2.495V、TO-92|
 |U5 (\*5)                   |   1|TL431DBZ|シャントレギュレーター 2.495V、SOT-23|
 |U6                         |   1|[TPS562200](https://www.ti.com/product/ja-jp/TPS562200)|同期整流降圧コンバータ、SOT-23-6|
 |U7                         |   1|[MCP6004-I/SL](https://www.microchip.com/en-us/product/mcp6004)|4回路入入出力フルスイングオペアンプ、SOIC-14|
 
 注:
-* (\*1) 電源供給用か通常コネクターかは、部品の入手状況や実装難易度を考慮してどちらかを選択します。電源供給用を選択した場合は、基板から少しはみ出す状態で取り付けることになります。通常コネクターを選択した場合は、電源供給用のランドとコネクター本体がショートしないようにポリイミドテープ等で絶縁する必要があります。
-* (\*2) 温度センサーは、センサーICかサーミスターのどちらかを選択します。R5、R6はサーミスターを選択した場合のみ取り付けます。
+* (\*1) 温度センサーは、サーミスターかセンサーICのどちらかを選択します。C11, C12, R5, R6はサーミスターを選択した場合のみ取り付けます。
+* (\*2) 電源供給用か通常コネクターかは、部品の入手状況や実装難易度を考慮してどちらかを選択します。電源供給用を選択した場合は、基板から少しはみ出す状態で取り付けることになります。通常コネクターを選択した場合は、電源供給用のランドとコネクター本体がショートしないようにポリイミドテープ等で絶縁する必要があります。
 * (\*3) LEDの明るさを変えたい場合は適宜値を変更します。ここでは暗めに設定しています。
 * (\*4) 1Ω 1/4Wを2本使うか、0.5Ω 1/2Wを1本使用します。
 * (\*5) TL431は、U4 (TO-92パッケージ) またはU5 (SOT-23パッケージ) のどちらかを選択します。U5には、ピン配置の異なるTL432DBZも使用可能です。
@@ -109,6 +110,7 @@ Rev. 3での変更点は以下の通りです。
   - ブリッジダイオードを使った単3単4自動判別を、Pch MOSFETによるハイサイドスイッチに変更。
   - 安全のため、電池にもリセッタブルヒューズを追加。
 * スルーホール部品の大半をSMDに変更。
+* 温度センサーにサーミスターを使えるように変更。
 * いくつかの専用フットプリントを作成。
   - 電源供給用/通常版選択式USBコネクター
   - SSD1306 OLED
