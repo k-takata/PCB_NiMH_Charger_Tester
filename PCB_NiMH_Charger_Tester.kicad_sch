@@ -7219,6 +7219,12 @@
 		(uuid "2a683d31-9e8c-4223-8cb1-b3682e171521")
 	)
 	(junction
+		(at 59.69 175.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3141243c-835f-4022-84e8-5aeacfae0e32")
+	)
+	(junction
 		(at 177.8 105.41)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7337,6 +7343,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9b45df07-0662-4561-9810-c1d2c30e2bb7")
+	)
+	(junction
+		(at 106.68 175.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a95c5f7e-c082-46cb-a866-23e9fd9fee73")
 	)
 	(junction
 		(at 45.72 175.26)
@@ -8154,7 +8166,7 @@
 	)
 	(wire
 		(pts
-			(xy 92.71 175.26) (xy 95.25 175.26)
+			(xy 92.71 175.26) (xy 106.68 175.26)
 		)
 		(stroke
 			(width 0)
@@ -8254,7 +8266,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 175.26) (xy 48.26 175.26)
+			(xy 45.72 175.26) (xy 59.69 175.26)
 		)
 		(stroke
 			(width 0)
@@ -8401,6 +8413,16 @@
 			(type default)
 		)
 		(uuid "bb987328-a987-4ac5-94d1-5d09b1b9304f")
+	)
+	(wire
+		(pts
+			(xy 106.68 175.26) (xy 107.95 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd974f22-deb6-451a-8d1e-529f3b88025b")
 	)
 	(wire
 		(pts
@@ -8671,6 +8693,16 @@
 			(type default)
 		)
 		(uuid "f700117c-a681-4a15-a505-43a865e190bc")
+	)
+	(wire
+		(pts
+			(xy 59.69 175.26) (xy 60.96 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7406467-382a-4b4c-9d6d-5cd50c39d29f")
 	)
 	(wire
 		(pts
@@ -9608,7 +9640,7 @@
 	)
 	(global_label "Vtemp2"
 		(shape output)
-		(at 95.25 175.26 0)
+		(at 107.95 175.26 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9618,7 +9650,7 @@
 		)
 		(uuid "b033bfb2-c6df-4d9e-b62f-c5333922977d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 105.1899 175.26 0)
+			(at 117.8899 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9824,7 +9856,7 @@
 	)
 	(global_label "Vtemp1"
 		(shape output)
-		(at 48.26 175.26 0)
+		(at 60.96 175.26 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9834,7 +9866,7 @@
 		)
 		(uuid "d553e984-bbe3-48a0-948a-f43ee8d1a7d7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 58.1999 175.26 0)
+			(at 70.8999 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14673,6 +14705,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 106.68 179.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "678f7ed7-a4d3-46ce-8367-e97ea4adab17")
+		(property "Reference" "C12"
+			(at 110.49 177.7999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1μ"
+			(at 110.49 180.3399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 107.6452 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 106.68 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dffbeabe-a433-41ef-aa64-c91379706d0d")
+		)
+		(pin "2"
+			(uuid "833f0ffb-c935-44d6-aa87-670b72089750")
+		)
+		(instances
+			(project "PCB_NiMH_Charger_Tester"
+				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
+					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 49.53 97.79 0)
 		(unit 1)
@@ -16624,6 +16738,84 @@
 			(project "PCB_NiMH_Charger_Tester"
 				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
 					(reference "#PWR054")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 59.69 182.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9444f22b-7702-443a-bb83-10848708bd9e")
+		(property "Reference" "#PWR058"
+			(at 59.69 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 59.69 187.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 59.69 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 59.69 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "223704ad-14d8-4b39-a691-e5dbb80d7ce9")
+		)
+		(instances
+			(project "PCB_NiMH_Charger_Tester"
+				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -20215,6 +20407,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 106.68 182.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ee9fc677-e686-48b8-beff-375e08d92be7")
+		(property "Reference" "#PWR059"
+			(at 106.68 189.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 106.68 187.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 106.68 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6eef7a29-4c13-498e-9016-f180b1e9ab44")
+		)
+		(instances
+			(project "PCB_NiMH_Charger_Tester"
+				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
+					(reference "#PWR059")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+5V")
 		(at 82.55 104.14 0)
 		(unit 1)
@@ -20528,6 +20798,88 @@
 			(project "PCB_NiMH_Charger_Tester"
 				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
 					(reference "#PWR040")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 59.69 179.07 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f504aa81-151f-46ba-8c4b-f9b197f68c6a")
+		(property "Reference" "C11"
+			(at 63.5 177.7999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0.1μ"
+			(at 63.5 180.3399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 60.6552 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 59.69 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 59.69 179.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f4d647a1-30c6-445b-bab2-2183e558e6e1")
+		)
+		(pin "2"
+			(uuid "0cc02f38-70c1-49b2-94de-2d7ac2dab7ff")
+		)
+		(instances
+			(project "PCB_NiMH_Charger_Tester"
+				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
+					(reference "C11")
 					(unit 1)
 				)
 			)
