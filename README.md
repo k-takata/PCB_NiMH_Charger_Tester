@@ -1,4 +1,4 @@
-# NiMH充電器&測定器 (NiMH Charger & Tester) (Rev. 2)
+# NiMH充電器&測定器 (NiMH Charger & Tester) (Rev. 3)
 
 ## 概要
 
@@ -9,18 +9,18 @@
 
 ## 使用したソフトウェア
 
-KiCad 9.0
+KiCad 10.0
 
 
 ## 回路図
 
-Rev. 1
+Rev. 1  
 [![schema](https://raw.githubusercontent.com/k-takata/PCB_NiMH_Charger_Tester/master/images/schema.png)](https://raw.githubusercontent.com/k-takata/PCB_NiMH_Charger_Tester/master/images/schema.pdf)
 
 
 ## 基板パターン図
 
-Rev. 1
+Rev. 1  
 ![PCB pattern](https://raw.githubusercontent.com/k-takata/PCB_NiMH_Charger_Tester/master/images/pcb-pattern.png)
 
 
@@ -30,62 +30,93 @@ Rev. 1
 |---------------------------|----|------|------|
 |BT1                        |   1|      |[単3電池ボックス](https://akizukidenshi.com/catalog/g/g100308/)|
 |BT2                        |   1|      |[単4電池ボックス](https://akizukidenshi.com/catalog/g/g102670/)|
-|C1, C5, C6, C7, C8, C9, C10|   7|0.1μF|[積層セラミックコンデンサー 2.5mm](https://akizukidenshi.com/catalog/g/g113582/)|
+|C1, C5, C8, C10-C12        |   6|0.1μF|MLCC, 1608M|
 |C2                         |   1|100μF|電解コンデンサー φ6.3|
-|C3 (\*1)                   |   1| 10μF|積層セラミックコンデンサー 3225M|
-|C4 (\*1)                   |   1| 10μF|[積層セラミックコンデンサー 5mm](https://akizukidenshi.com/catalog/g/g103095/)|
-|D1, D2                     |   2|1S2076A|小信号用汎用ダイオード|
+|C3, C4                     |   2| 10μF|MLCC, 1608M|
+|C6                         |   1| 22μF|MLCC, 2012M|
+|C7, C9                     |   2|  1μF|MLCC, 1608M|
+|D1                         |   1|1N5819WS|ショットキーダイオード、≧1A、SOD-323|
+|D2                         |   1|1N4148WS|小信号ダイオード、SOD-323|
 |D3                         |   1|[OS5REA51A5A](https://akizukidenshi.com/catalog/g/g114209/)|赤色LED (ミルキーレンズ)、充電表示LED|
 |D4                         |   1|[OSG5DA51A5A](https://akizukidenshi.com/catalog/g/g114207/)|緑色LED (ミルキーレンズ)、放電表示LED|
-|D5 (\*2)                   |   1|[TS260S](https://akizukidenshi.com/catalog/g/g115166/)|表面実装用ショットキーバリアダイオードブリッジ 60V 2A|
-|~~D6~~ (\*2)                   |   ~~1~~|~~S1ZB20~~|~~ダイオードブリッジ 200V 0.8A~~|
-|F1 (\*3)                   |   1|  0.5A|[ポリヒューズ](https://akizukidenshi.com/catalog/g/g115300/)、表面実装|
-|F2 (\*3)                   |   1|  1.1A|[ポリヒューズ](https://akizukidenshi.com/catalog/g/g100507/)|
-|J1 (\*4)                   |   1|      |[USB Type-Cコネクター 電源供給用](https://akizukidenshi.com/catalog/g/g116438/)|
-|J2 (\*4)                   |   1|      |[USB Type-Cコネクター](https://akizukidenshi.com/catalog/g/g114356/)|
-|J3 (\*5)                   |   1|      |ピンヘッダー 1x4、UPDI用|
+|F1                         |   1|  0.5A|[ポリヒューズ](https://akizukidenshi.com/catalog/g/g115300/)、3216M|
+|F2, F3                     |   2|  1.1A|ポリヒューズ、3216M|
+|J1 (\*1)                   |   1|      |[USB Type-Cコネクター 電源供給用](https://akizukidenshi.com/catalog/g/g116438/)または、[USB Type-Cコネクター](https://akizukidenshi.com/catalog/g/g114356/)|
+|J2                         |   1|      |ピンヘッダー 1x4、UPDI v2コネクター|
+|J3                         |   1|      |ピンヘッダー 1x6、シリアル通信用|
 |J4                         |   1|      |[ロープロファイルピンソケット](https://akizukidenshi.com/catalog/g/g100661/) 1x4、OLED接続用|
-|J5                         |   1|      |ピンヘッダー 1x6、シリアル通信用|
-|Q1                         |   1|[DTC114EL](https://akizukidenshi.com/catalog/g/g112467/)|抵抗入りNPNトランジスター|
-|Q2                         |   1|[DTA114EL](https://akizukidenshi.com/catalog/g/g112464/)|抵抗入りPNPトランジスター|
-|Q3                         |   1|[MTB060P06I3](https://akizukidenshi.com/catalog/g/g116095/)|PchパワーMOSFET 60V 16.7A|
-|Q4                         |   1|[MTA100N10KRI3](https://akizukidenshi.com/catalog/g/g115847/)|NchパワーMOSFET 100V 10A|
-|R1, R2                     |   2|5.1kΩ|緑茶赤金、1/6Wサイズ|
-|R3, R4, R12, R15, R16, R19 |   6| 10kΩ|茶黒橙金、1/4Wサイズ|
-|R5, R6, R7, R10, R11       |   5|  1kΩ|茶黒赤金、1/4Wサイズ|
-|R8 (\*6)                   |   1| 22kΩ|赤赤橙金、1/4Wサイズ、充電表示LED電流制限用 (4.7kΩ～47kΩ)|
-|R9 (\*6)                   |   1| 47kΩ|黄紫橙金、1/4Wサイズ、放電表示LED電流制限用 (4.7kΩ～47kΩ)|
-|R13, R14                   |   2| 100Ω|茶黒茶金、1/4Wサイズ|
-|R17                        |   1|  10Ω|茶黒黒金茶、[酸化金属皮膜抵抗 3W 10Ω](https://akizukidenshi.com/catalog/g/g111015/)|
-|R18                        |   1|   1Ω|茶黒黒銀茶、[酸化金属皮膜抵抗 3W 1Ω](https://akizukidenshi.com/catalog/g/g111013/)|
+|L1                         |   1|[DFE322512F-4R7M](https://akizukidenshi.com/catalog/g/g114978/)|4.7μH、≧1.5A、3225M|
+|Q1                         |   1|[MTA100N10KRI3](https://akizukidenshi.com/catalog/g/g115847/)|NchパワーMOSFET 100V 10A、TO-251|
+|Q2, Q3                     |   2|[SSM3J332R](https://akizukidenshi.com/catalog/g/g115985/)|PchパワーMOSFET、1.8V駆動、SOT-23|
+|R1, R2                     |   2|5.1kΩ|1608M|
+|R3, R4                     |   2|4.7kΩ|1608M|
+|R5, R6 (\*2)               |   2|51kΩ 1%|1608M、温度センサー用|
+|R7                         |   1|  1kΩ|1608M|
+|R8 (\*3)                   |   1| 22kΩ|1608M、充電表示LED電流制限用 (4.7kΩ～47kΩ)|
+|R9 (\*3)                   |   1| 47kΩ|1608M、放電表示LED電流制限用 (4.7kΩ～47kΩ)|
+|R12, R15, R16, R19, R24, R27|  8| 10kΩ|1608M|
+|R10                        |   1|33kΩ 1%|1608M、最大電圧調整用|
+|R11                        |   1|10kΩ 1%|1608M、最大電圧調整用|
+|R13                        |   1| 2kΩ 1%|1608M|
+|R14                        |   1|18kΩ 1%|1608M|
+|R17                        |   1| 1kΩ 1%|1608M|
+|R18                        |   1| 3kΩ 1%|1608M|
+|R20                        |   1| 100Ω|1608M|
+|R20                        |   1| 100Ω|1608M|
+|R21-R23, R25, R26          |   5|100kΩ|1608M|
+|R_dis_sense1               |   1| 0.5Ω 1%|2W、放電電流センス用|
+|R_sense1, R_sense2 (\*4)   |   2|   1Ω 1%|1/4W、スルーホールまたは3216M、充電電流センス用|
 |SW1                        |   1|[DTS-63-N-V-RED](https://akizukidenshi.com/catalog/g/g103646/)|タクトスイッチ (赤色)|
 |SW2                        |   1|[DTS-63-N-V-GRN](https://akizukidenshi.com/catalog/g/g103651/)|タクトスイッチ (緑色)|
 |SW3                        |   1|[DTS-63-N-V-BLU](https://akizukidenshi.com/catalog/g/g103649/)|タクトスイッチ (水色)|
+|TH1, TH2 (\*2)             |   2|[NCU03XH103F60RL](https://akizukidenshi.com/catalog/g/g131684/)|NTCサーミスター、1005M|
 |U1                         |   1|[AVR64DD28-I/SP](https://akizukidenshi.com/catalog/g/g118314/)|AVRマイコン|
-|U2                         |   1|[NJU7043](https://akizukidenshi.com/catalog/g/g106840/)|2回路入入出力フルスイングオペアンプ|
-|U3, U5                     |   1|[MCP9700BT-E/TT](https://akizukidenshi.com/catalog/g/g130948/)|温度センサーIC|
-|U4                         |   1|[TL431](https://akizukidenshi.com/catalog/g/g112018/)|シャントレギュレーター 2.495V|
+|U2, U3 (\*2)               |   2|[MCP9700BT-E/TT](https://akizukidenshi.com/catalog/g/g130948/)|温度センサーIC、SOT-23|
+|U4 (\*5)                   |   1|[TL431](https://akizukidenshi.com/catalog/g/g112018/)|シャントレギュレーター 2.495V、TO-92|
+|U5 (\*5)                   |   1|TL431DBZ|シャントレギュレーター 2.495V、SOT-23|
+|U6                         |   1|[TPS562200](https://www.ti.com/product/ja-jp/TPS562200)|同期整流降圧コンバータ、SOT-23-6|
+|U7                         |   1|[MCP6004-I/SL](https://www.microchip.com/en-us/product/mcp6004)|4回路入入出力フルスイングオペアンプ、SOIC-14|
 
 注:
-* (\*1) C3, C4はどちらかを選択します。基板上にはC3の表示のみあります。
-* (\*2) ~~(Rev. 2から) D5, D6はどちらかを選択します。基板上にはD6の表示のみあります。~~ D6はピンピッチが間違っていたため取り付け不可。
-* (\*3) F1, F2はどちらかを選択します。基板上にはF1の表示のみあります。
-* (\*4) J1, J2は部品の入手状況や実装難易度を考慮してどちらかを選択します。J1を選択した場合は、基板から少しはみ出す状態で取り付けることになります。J2を選択した場合は、J1用のランドとコネクター本体がショートしないようにポリイミドテープ等で絶縁する必要があります。
-* (\*5) Rev. 1ではピンソケット 1x3でしたが、Rev. 2ではピンヘッダー 1x4に変更されています。
-* (\*6) LEDの明るさを変えたい場合は適宜値を変更します。ここでは暗めに設定しています。
+* (\*1) 電源供給用か通常コネクターかは、部品の入手状況や実装難易度を考慮してどちらかを選択します。電源供給用を選択した場合は、基板から少しはみ出す状態で取り付けることになります。通常コネクターを選択した場合は、電源供給用のランドとコネクター本体がショートしないようにポリイミドテープ等で絶縁する必要があります。
+* (\*2) 温度センサーは、センサーICかサーミスターのどちらかを選択します。R5、R6はサーミスターを選択した場合のみ取り付けます。
+* (\*3) LEDの明るさを変えたい場合は適宜値を変更します。ここでは暗めに設定しています。
+* (\*4) 1Ω 1/4Wを2本使うか、0.5Ω 1/2Wを1本使用します。
+* (\*5) TL431は、U4 (TO-92パッケージ) またはU5 (SOT-23パッケージ) のどちらかを選択します。U5には、ピン配置の異なるTL432DBZも使用可能です。
 
 
 ## 作成
 
+Rev. 1  
 [NiMH充電器&測定器の作成 (その1、ハードウェア編)](https://zenn.dev/k_takata/articles/nimh-charger-tester-1)を参照してください。
 
 
 ## 使用方法
 
+Rev. 1  
 [NiMH充電器&測定器の作成 (その2、ソフトウェア編)](https://zenn.dev/k_takata/articles/nimh-charger-tester-2)を参照してください。
 
 
-## 変更差分
+## 変更履歴
+
+### Rev. 3
+
+Rev. 3での変更点は以下の通りです。
+
+* AIを使用して回路を再設計。
+  - DC/DCコンバーターを使用して、充電時の電力効率を改善。
+  - 電流センス抵抗の値は小さめにして、オペアンプで増幅するように変更。
+  - ブリッジダイオードを使った単3単4自動判別を、Pch MOSFETによるハイサイドスイッチに変更。
+  - 安全のため、電池にもリセッタブルヒューズを追加。
+* スルーホール部品の大半をSMDに変更。
+* いくつかの専用フットプリントを作成。
+  - 電源供給用/通常版選択式USBコネクター
+  - SSD1306 OLED
+  - スルーホール/SMD選択式抵抗
+  - 不要なネジ固定穴を削除した単3電池ボックス
+* KiCadを9.0から10.0に更新。
+
+### Rev. 2
 
 Rev. 2での変更点は以下の通りです。
 
@@ -95,13 +126,13 @@ Rev. 2での変更点は以下の通りです。
 * OLEDのコネクターの位置を調整。
 * ピンヘッダーやピンソケットのぐらつきが少なくなるようにドリル径を調整。
 * 単3電池の "+" マークのシルクの位置がずれていたのを修正。
-* ブリッジダイオードをD5とD6で選択可能にした。
+* ~~ブリッジダイオードをD5とD6で選択可能にした。~~
 * TTLシリアル端子のピン順序(シルク)が逆になっていたのを修正。
 
 
 ## 完成品
 
-充電完了後にグラフを表示している様子 (Rev. 1):
+充電完了後にグラフを表示している様子 (Rev. 1):  
 [![完成品](https://raw.githubusercontent.com/k-takata/PCB_NiMH_Charger_Tester/master/images/graph-charge-thumb.jpg)](https://raw.githubusercontent.com/k-takata/PCB_NiMH_Charger_Tester/master/images/graph-charge.jpg)
 
 
