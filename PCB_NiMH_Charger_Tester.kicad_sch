@@ -7108,7 +7108,7 @@
 		)
 		(uuid "96db41d7-d936-4642-8b6a-3206f7e18571")
 	)
-	(text "Vchg (5.05 V/A)"
+	(text "Vchg (5.0 V/A)"
 		(exclude_from_sim no)
 		(at 180.086 108.712 0)
 		(effects
@@ -17245,7 +17245,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k 1%"
+		(property "Value" "2k 1%"
 			(at 146.05 106.6799 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19326,7 +19326,7 @@
 				)
 			)
 		)
-		(property "Value" "9.1k 1%"
+		(property "Value" "18k 1%"
 			(at 160.02 105.41 90)
 			(show_name no)
 			(do_not_autoplace no)

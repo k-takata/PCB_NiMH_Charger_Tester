@@ -150,7 +150,7 @@
 				)
 			)
 		)
-		(property "Value" "9.1k 1%"
+		(property "Value" "18k 1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "264568cb-5499-4751-82f4-12b446547fd3")
@@ -6787,7 +6787,7 @@
 				)
 			)
 		)
-		(property "Value" "1k 1%"
+		(property "Value" "2k 1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "555bc2fe-9ab3-424c-951b-a1dc755aed86")
