@@ -65,8 +65,8 @@ Rev. 1
 |R20                        |   1| 100Ω|1608M|
 |R20                        |   1| 100Ω|1608M|
 |R21-R23, R25, R26          |   5|100kΩ|1608M|
-|R_dis_sense1               |   1| 0.5Ω 1%|2W、放電電流センス用|
-|R_sense1, R_sense2 (\*4)   |   2|   1Ω 1%|1/4W、スルーホールまたは3216M、充電電流センス用|
+|R_dis_sense1               |   1| 0.5Ω 1%|2W、スルーホール(DIN0614)または6332M、放電電流センス用|
+|R_sense1, R_sense2 (\*4)   |   2|   1Ω 1%|1/4W、スルーホール(DIN0207)または3216M、充電電流センス用|
 |SW1                        |   1|[DTS-63-N-V-RED](https://akizukidenshi.com/catalog/g/g103646/)|タクトスイッチ (赤色)|
 |SW2                        |   1|[DTS-63-N-V-GRN](https://akizukidenshi.com/catalog/g/g103651/)|タクトスイッチ (緑色)|
 |SW3                        |   1|[DTS-63-N-V-BLU](https://akizukidenshi.com/catalog/g/g103649/)|タクトスイッチ (水色)|

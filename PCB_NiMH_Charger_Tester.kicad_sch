@@ -16594,7 +16594,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0614_L14.3mm_D5.7mm_P20.32mm_Horizontal"
+		(property "Footprint" "Library:R_Axial_DIN0614+6332M"
 			(at 192.532 146.05 90)
 			(hide yes)
 			(show_name no)
