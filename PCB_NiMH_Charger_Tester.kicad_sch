@@ -7429,6 +7429,12 @@
 		(uuid "c7cad805-a1a7-4295-a6ed-c906dcf6dca3")
 	)
 	(junction
+		(at 106.68 182.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cc7fb03b-c06a-4490-9947-9d0dadeebd5b")
+	)
+	(junction
 		(at 182.88 133.35)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -7457,6 +7463,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e2ff14df-376d-4c75-865d-45b364dd91d6")
+	)
+	(junction
+		(at 92.71 182.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fb282184-6182-4ddb-9bfb-e794e527ba71")
 	)
 	(no_connect
 		(at 44.45 53.34)
@@ -7579,6 +7591,16 @@
 			(type default)
 		)
 		(uuid "1142e69f-8191-4a6f-8334-5c43a71c7bac")
+	)
+	(wire
+		(pts
+			(xy 80.01 182.88) (xy 92.71 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "171e3abd-fde1-4c79-9bbf-32bd77a6cc99")
 	)
 	(wire
 		(pts
@@ -7899,6 +7921,16 @@
 			(type default)
 		)
 		(uuid "52b6f938-c492-45ac-8618-9aa86011490a")
+	)
+	(wire
+		(pts
+			(xy 106.68 182.88) (xy 92.71 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54ad9617-412f-419e-bc9a-b096a0f9e4bc")
 	)
 	(wire
 		(pts
@@ -8229,6 +8261,16 @@
 			(type default)
 		)
 		(uuid "8f51774f-a961-40b8-8468-767789547086")
+	)
+	(wire
+		(pts
+			(xy 106.68 182.88) (xy 107.95 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90095eec-c385-4238-8c4c-d4a6086ebbcd")
 	)
 	(wire
 		(pts
@@ -9235,6 +9277,30 @@
 		(uuid "5b1eb335-9d07-4a9f-9f6f-b8102722c3bd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 92.8528 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "BAT_M"
+		(shape output)
+		(at 107.95 182.88 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5b5cce65-adc5-403c-85ff-7a1ccfa6d9dc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 116.6804 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10537,7 +10603,7 @@
 			)
 		)
 		(property "Value" "NCP15XH103F03RC"
-			(at 95.25 182.626 0)
+			(at 87.122 184.912 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17639,84 +17705,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 92.71 182.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ae8e2e7e-158b-4b21-ab6a-d1d9c353db64")
-		(property "Reference" "#PWR055"
-			(at 92.71 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 92.71 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 92.71 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 92.71 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 92.71 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f8cbac55-f100-4d88-b1ed-fafeade8131c")
-		)
-		(instances
-			(project "PCB_NiMH_Charger_Tester"
-				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
-					(reference "#PWR055")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:Battery_Cell")
 		(at 241.3 104.14 0)
 		(unit 1)
@@ -19926,84 +19914,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 80.01 182.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d9f6f3e5-5628-4796-842b-67f706befe05")
-		(property "Reference" "#PWR042"
-			(at 80.01 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 80.01 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 80.01 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 80.01 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 80.01 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "35104749-e93c-43fe-a340-103906386fc5")
-		)
-		(instances
-			(project "PCB_NiMH_Charger_Tester"
-				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
-					(reference "#PWR042")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 140.97 139.7 0)
 		(unit 1)
 		(body_style 1)
@@ -20573,84 +20483,6 @@
 			(project "PCB_NiMH_Charger_Tester"
 				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
 					(reference "U3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 106.68 182.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ee9fc677-e686-48b8-beff-375e08d92be7")
-		(property "Reference" "#PWR059"
-			(at 106.68 189.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 106.68 187.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 106.68 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6eef7a29-4c13-498e-9016-f180b1e9ab44")
-		)
-		(instances
-			(project "PCB_NiMH_Charger_Tester"
-				(path "/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
-					(reference "#PWR059")
 					(unit 1)
 				)
 			)

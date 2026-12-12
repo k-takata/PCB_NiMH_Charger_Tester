@@ -333,7 +333,12 @@
     "equivalence_files": []
   },
   "erc": {
-    "erc_exclusions": [],
+    "erc_exclusions": [
+      [
+        "power_pin_not_driven|800100|1828800|7aef55ac-31af-42cb-bc08-45a30fa1c2d1|00000000-0000-0000-0000-000000000000|/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809|/d20e9c0c-3c6f-4c5b-a7e9-4a9116696809|",
+        "BAT_M is used as a virtual GND."
+      ]
+    ],
     "meta": {
       "version": 0
     },
