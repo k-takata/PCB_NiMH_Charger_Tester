@@ -14,14 +14,12 @@ KiCad 10.0
 
 ## 回路図
 
-Rev. 1  
-[![schema](https://raw.githubusercontent.com/k-takata/PCB_NiMH_Charger_Tester/master/images/schema.png)](https://raw.githubusercontent.com/k-takata/PCB_NiMH_Charger_Tester/master/images/schema.pdf)
+[![schema](images/schema-rev3.png)](schema-rev3.pdf)
 
 
 ## 基板パターン図
 
-Rev. 1  
-![PCB pattern](https://raw.githubusercontent.com/k-takata/PCB_NiMH_Charger_Tester/master/images/pcb-pattern.png)
+![PCB pattern](images/pcb-pattern-rev3.png)
 
 
 ## 部品表

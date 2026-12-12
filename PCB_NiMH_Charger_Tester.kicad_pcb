@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "NiMH Charger & Tester")
-		(date "2026-12-08")
+		(date "2026-12-12")
 		(rev "3")
 		(company "K.Takata")
 	)
