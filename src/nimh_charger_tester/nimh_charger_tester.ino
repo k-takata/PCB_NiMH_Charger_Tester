@@ -1,6 +1,6 @@
 /*
  * NiMH Charger & Tester
- * Copyright (C) 2025 K.Takata
+ * Copyright (C) 2025-2026 K.Takata
  *
  * Hardware: https://github.com/k-takata/PCB_NiMH_Charger_Tester
  */
@@ -16,7 +16,7 @@
 #include <Adafruit_SSD1306.h>
 #include "AnonymousPro8pt7b.h"
 
-#define SPLASH_MESSAGE  "\nNiMH Charger & Tester\n\nVer. 1.04"
+#define SPLASH_MESSAGE  "\nNiMH Charger & Tester\n\nVer. 2.00 Alpha"
 
 
 #define SCREEN_WIDTH 128 // OLED display width, in pixels
@@ -40,8 +40,8 @@ constexpr int baseline_Anonymous_Pro8pt = 11;
 // PA1: Serial RX
 // PA2: I2C SDA
 // PA3: I2C SCL
-// PA4: NC
-// PA5: NC
+#define PIN_BT1CTL  PIN_PA4
+#define PIN_BT2CTL  PIN_PA5
 #define PIN_CHGCTL  PIN_PA6
 #define PIN_DISCTL  PIN_PA7
 
@@ -57,7 +57,7 @@ constexpr int baseline_Anonymous_Pro8pt = 11;
 #define PIN_SW1     PIN_PD3
 #define PIN_SW2     PIN_PD4
 #define PIN_SW3     PIN_PD5
-// PD6: NC
+#define PIN_BAT_M   PIN_PD6
 #define PIN_VREFA   PIN_PD7
 
 // PORTF pins: 0,1,6,7
@@ -75,11 +75,18 @@ const float vrefa_calib = 2.483;  // Rev.1 #1, Rev.2 #2
 //const float vrefa_calib = 2.474;  // Rev.2 #1
 //const float vrefa_calib = 2.480;  // Rev.2 #3
 
-// Load resistor for charging: 10 Ω
-const float r_charge = 10.0;
-// Load resistor for discharging: 1 Ω
-const float r_discharge = 1.0;
+// Actual voltage of the internal 2.048 V reference.
+const float vref_2v048 = 2.048f;
 
+// Load resistor for charging: 10 Ω
+//const float r_charge = 10.0;
+// Load resistor for discharging: 1 Ω
+//const float r_discharge = 1.0;
+
+// Vchg scale: 200 mA/V (0.5Ω * 10 = 5.0 V/A)
+const float vchg_scale = 200.0f;
+// Vdis scale: 500 mA/V (0.5Ω * 4 = 2.0 V/A)
+const float vdis_scale = 500.0f;
 
 // Charge ending voltage at 25 ℃ (when -ΔV detection doesn't work).
 // Assuming -3 mV/K coef.
@@ -118,28 +125,47 @@ enum VoltageSetting { ChgEndV, DisEndV, MdvStartV };
 #ifdef USE_THERMISTOR
 #include <SHthermistor.h>
 
-// Divider resistors: 10 kΩ
-constexpr float r_temp1 = 9.97 * 1000;
-constexpr float r_temp2 = 10.00 * 1000;
+// Divider resistors: 51 kΩ
+constexpr float r_temp1 = 51.0f * 1000.0f;
+constexpr float r_temp2 = 51.0f * 1000.0f;
 
-// Resistances of NCP15XH103F03RC
+// Steinhart-Hart coefficients based on NCU03XH103F60RL's official R-T table (0℃, 30℃, 60℃).
+// https://pim.murata.com/ja-jp/pim/details/?partNum=NCU03XH103F60RL
 // https://pim.murata.com/ja-jp/pim/details/?partNum=NCP15XH103F03RC
-// B(25/50℃) = 3380 K, B(25/80℃) = 3428 K
-constexpr float r_25 = 10.0 * 1000;
-constexpr float r_50 = 4160.13888; // r_25 * exp(3380 * (1/(273.15 + 50) - 1/(273.15 + 25)))
-constexpr float r_80 = 1668.52526; // r_25 * exp(3428 * (1/(273.15 + 80) - 1/(273.15 + 25)))
-
-SHthermistor th1 = SHthermistor(25.0, 50.0, 80.0, r_25, r_50, r_80, r_temp1, PIN_VTEMP1, NTC_EXCITE, -1, 0.0, ADC_12BIT_VALUE);
-SHthermistor th2 = SHthermistor(25.0, 50.0, 80.0, r_25, r_50, r_80, r_temp2, PIN_VTEMP2, NTC_EXCITE, -1, 0.0, ADC_12BIT_VALUE);
+// https://datasheet.octopart.com/NCP15XV103J03RC-Murata-datasheet-14185005.pdf
+constexpr float SH_A = 0.00091961191f;
+constexpr float SH_B = 0.00024619966f;
+constexpr float SH_C = 0.00000021342851f;
 #endif
 
 //////////////////////////////
+
+// Battery enable/disable
+void enableBt1(bool enable)
+{
+  digitalWriteFast(PIN_BT1CTL, enable ? LOW : HIGH);
+}
+
+void enableBt2(bool enable)
+{
+  digitalWriteFast(PIN_BT2CTL, enable ? LOW : HIGH);
+}
+
+void enableBt(int bt, bool enable)
+{
+  if (bt == 1) {
+    enableBt1(enable);
+  }
+  else {
+    enableBt2(enable);
+  }
+}
 
 
 // Charge control
 void chgctl(bool enable)
 {
-  digitalWrite(PIN_CHGCTL, enable ? HIGH : LOW);
+  digitalWriteFast(PIN_CHGCTL, enable ? HIGH : LOW);
 
   if (!enable) {
     // Set charging current to 0.0 mA.
@@ -147,7 +173,7 @@ void chgctl(bool enable)
       setChgCurrent(0.0);
     }
     else {
-      digitalWrite(PIN_PWMCHG, HIGH);
+      digitalWriteFast(PIN_PWMCHG, LOW);
     }
   }
 }
@@ -155,7 +181,7 @@ void chgctl(bool enable)
 // Discharge control
 void disctl(bool enable)
 {
-  digitalWrite(PIN_DISCTL, enable ? LOW : HIGH);
+  digitalWriteFast(PIN_DISCTL, enable ? HIGH : LOW);
 
   if (!enable) {
     // Set discharging current to 0.0 mA.
@@ -163,7 +189,7 @@ void disctl(bool enable)
       setDisCurrent(0.0);
     }
     else {
-      digitalWrite(PIN_PWMDIS, LOW);
+      digitalWriteFast(PIN_PWMDIS, LOW);
     }
   }
 }
@@ -171,12 +197,12 @@ void disctl(bool enable)
 
 // Voltage functions
 
-// Calculate the voltage of Vdd by using the ADC value of TL431
+// Calculate the Vdd voltage
+// (Estimated sampling time: 2.6 - 5.1 ms)
 float getVddVolt()
 {
-  int vrefa = analogReadEnh(PIN_VREFA, 15);
-  float vdd = vrefa_calib * 32768.0 / vrefa;
-  return vdd;
+  int32_t raw = analogReadEnh(ADC_VDDDIV10, ADC_ACC_64);
+  return raw * vref_2v048 * 10.0f / 262144.0f;
 }
 
 // Get BTn voltage
@@ -184,11 +210,11 @@ float getBtVolt(int bt, bool hires=true)
 {
   if (hires) {
     int vbt = analogReadEnh(PIN_VBT1 + bt - 1, 15);
-    return vbt * getVddVolt() / 32768.0;
+    return vbt * vref_2v048 / 32768.0f;
   }
   else {
     int vbt = analogRead(PIN_VBT1 + bt - 1);
-    return vbt * getVddVolt() / 4096.0;
+    return vbt * vref_2v048 / 4096.0f;
   }
 }
 
@@ -255,11 +281,11 @@ void setPwmDis(int val)
 // Current functions
 
 // Set charging current in mA
-// minimum precision: Vdd / (PWM_MAX_VAL + 1) / r_charge = 5.0 / 1024 / 10 = 0.488 mA
+// minimum precision: Vdd / (PWM_MAX_VAL + 1) * vchg_scale = 5.0 / 1024 * 200 = 0.9766 mA
 void setChgCurrent(float ma)
 {
   float vdd = getVddVolt();
-  float v = vdd - ma * r_charge / 1000.0;
+  float v = ma / vchg_scale;
   int val = int(round(PWM_MAX_VAL * v / vdd));
   setPwmChg(val);
 }
@@ -267,20 +293,21 @@ void setChgCurrent(float ma)
 // Get charging current in mA
 float getChgCurrent()
 {
-  float vdd = getVddVolt();
 #ifdef PIN_VCHG
-  return vdd * (32767 - analogReadEnh(PIN_VCHG, 15)) / 32768.0 / r_charge * 1000.0;
+  return (vref_2v048 * analogReadEnh(PIN_VDIS, 15) / 32768.0f) * vchg_scale;
 #else
+  // FIXME
+  float vdd = getVddVolt();
   return (vdd - last_pwm_chg * vdd / PWM_MAX_VAL) / r_charge * 1000.0;
 #endif
 }
 
 // Set discharging current in mA
-// minimum precision: Vdd / (PWM_MAX_VAL + 1) / r_discharge = 5.0 / 1024 / 1.0 = 4.88 mA
+// minimum precision: Vdd / (PWM_MAX_VAL + 1) * vdis_scale = 5.0 / 1024 * 500 = 2.44 mA
 void setDisCurrent(float ma)
 {
   float vdd = getVddVolt();
-  float v = ma * r_discharge / 1000.0;
+  float v = ma / vdis_scale;
   int val = int(round(PWM_MAX_VAL * v / vdd));
   setPwmDis(val);
 }
@@ -288,10 +315,11 @@ void setDisCurrent(float ma)
 // Get discharging current in mA
 float getDisCurrent()
 {
-  float vdd = getVddVolt();
 #ifdef PIN_VDIS
-  return (vdd * analogReadEnh(PIN_VDIS, 15) / 32768.0) / r_discharge * 1000.0;
+  return (vref_2v048 * analogReadEnh(PIN_VDIS, 15) / 32768.0f) * vdis_scale;
 #else
+  // FIXME
+  float vdd = getVddVolt();
   return last_pwm_dis * vdd / PWM_MAX_VAL / r_discharge * 1000.0;
 #endif
 }
@@ -310,17 +338,41 @@ float getCurrent(bool chg)
 
 // Temperature functions
 
+#ifdef USE_THERMISTOR
+float readThermistorTemperature(int th_num)
+{
+  int thermistor_pin = (th_num == 1) ? PIN_VTEMP1 : PIN_VTEMP2;
+  int32_t adc_th_acc = analogReadEnh(thermistor_pin, ADC_ACC_64);
+  int32_t adc_vdd10_acc = analogReadEnh(ADC_VDDDIV10, ADC_ACC_64);
+
+  if (analogCheckError(adc_th_acc) || analogCheckError(adc_vdd10_acc)) {
+    return -999.0f;
+  }
+
+  float v_dd_ratio = 10.0f * (float)adc_vdd10_acc;
+  if (v_dd_ratio <= (float)adc_th_acc) {
+    return -999.0f;
+  }
+
+  float r_fixed = (th_num == 1) ? r_temp1 : r_temp2;
+  float r_th = r_fixed * ((float)adc_th_acc / (v_dd_ratio - (float)adc_th_acc));
+  float ln_r = logf(r_th);
+  float inv_t = SH_A + (SH_B * ln_r) + (SH_C * ln_r * ln_r * ln_r);
+  return (1.0f / inv_t) - 273.15f;
+}
+#endif
+
 // Get the temperature of the board
 float getTemp1()
 {
 #ifdef USE_THERMISTOR
-  return th1.readTemp();
+  return readThermistorTemperature(1);
 #else
   // MCP9700BT-E/TT
   // Offset: 500 mV at 0 ℃, Coef: 10.0 mV/℃
   // V = 0.5 + 0.01 T  ->  T = 100 V - 50
   int vtemp = analogReadEnh(PIN_VTEMP1, 14);
-  return vtemp * getVddVolt() / 40.96 / 4 - 50.0;
+  return vtemp * vref_2v048 / 40.96 / 4 - 50.0;
 #endif
 }
 
@@ -328,20 +380,20 @@ float getTemp1()
 float getTemp2()
 {
 #ifdef USE_THERMISTOR
-  return th2.readTemp();
+  return readThermistorTemperature(2);
 #else
   int vtemp = analogReadEnh(PIN_VTEMP2, 14);
-  return vtemp * getVddVolt() / 40.96 / 4 - 50.0;
+  return vtemp * vref_2v048 / 40.96 / 4 - 50.0;
 #endif
 }
 
 // Get the temperature of AVR
 float getTempAvr()
 {
-  int adc_temp = analogReadEnh(ADC_TEMPERATURE, 14);
+  int adc_temp = analogReadEnh(ADC_TEMPERATURE, 12);
   float sigrow_offset = SIGROW_TEMPSENSE1;
   float sigrow_slope = SIGROW_TEMPSENSE0;
-  return (sigrow_offset - adc_temp * getVddVolt() / 2.048 / 4) * sigrow_slope / 4096 - 273;
+  return (sigrow_offset - adc_temp) * sigrow_slope / 4096 - 273;
 }
 
 
@@ -360,19 +412,24 @@ int checkBtConnection()
   chgctl(false);
   disctl(false);
 
-  // Discharge the capacitors connected to the VBT1,2 pins.
-  pinMode(PIN_VBT1, OUTPUT);
-  pinMode(PIN_VBT2, OUTPUT);
-  digitalWrite(PIN_VBT1, LOW);
-  digitalWrite(PIN_VBT2, LOW);
-  delay(20);
+  enableBt1(false);
+  enableBt2(false);
+  delay(10);
 
-  pinMode(PIN_VBT1, INPUT);
-  pinMode(PIN_VBT2, INPUT);
+  pinModeFast(PIN_VBT1, INPUT);
+  pinModeFast(PIN_VBT2, INPUT);
+
+  // Get BT1 voltage
+  enableBt1(true);
   delay(1);
-
   float vbt1 = getBtVolt(1, false);
+  enableBt1(false);
+
+  // Get BT2 voltage
+  enableBt2(true);
+  delay(1);
   float vbt2 = getBtVolt(2, false);
+  enableBt2(false);
 
   int ret = 0;
   if (vbt1 > BT_HIGH_THRESHOLD || vbt2 > BT_HIGH_THRESHOLD) {
@@ -393,18 +450,26 @@ int checkBtConnection()
 
 void setup()
 {
-  pinMode(PIN_CHGCTL, OUTPUT);
-  pinMode(PIN_DISCTL, OUTPUT);
-  pinMode(PIN_PWMCHG, OUTPUT);
-  pinMode(PIN_PWMDIS, OUTPUT);
+  enableBt1(false);
+  enableBt2(false);
+  pinModeFast(PIN_CHGCTL, OUTPUT);
+  pinModeFast(PIN_DISCTL, OUTPUT);
+  pinModeFast(PIN_PWMCHG, OUTPUT);
+  pinModeFast(PIN_PWMDIS, OUTPUT);
+  pinModeFast(PIN_BT1CTL, OUTPUT);
+  pinModeFast(PIN_BT2CTL, OUTPUT);
   chgctl(false);
   disctl(false);
-  pinMode(PIN_SW1, INPUT_PULLUP);
-  pinMode(PIN_SW2, INPUT_PULLUP);
-  pinMode(PIN_SW3, INPUT_PULLUP);
+  pinModeFast(PIN_SW1, INPUT_PULLUP);
+  pinModeFast(PIN_SW2, INPUT_PULLUP);
+  pinModeFast(PIN_SW3, INPUT_PULLUP);
 
-  analogReference(VDD);
+  analogReference(INTERNAL2V048);
   analogReadResolution(12);
+  analogSampleDuration(64);
+  // Disable digital input buffers (reduce leak current and noise)
+  PORTC.PIN0CTRL = PORT_ISC_INPUT_DISABLE_gc;
+
   initPwm();
 
   Serial.begin(115200);
@@ -1136,6 +1201,7 @@ void startOperation(bool chg)
       chgctl(false);
       disctl(true);
     }
+    enableBt(bt, true);
     setCurrent(chg, bt);
     if (start_millis == 0 || last_state != ((chg) ? Charging : Discharging)) {
       // Start (dis)charging, reset time and capacity
@@ -1176,6 +1242,7 @@ void operate(bool chg, unsigned long now, float vbt_idle)
   else {
     disctl(true);
   }
+  enableBt(last_bt, true);
   setCurrent(chg, last_bt);
   unsigned long t = millis();
   unsigned long skip = t - now;
@@ -1244,6 +1311,7 @@ void operate(bool chg, unsigned long now, float vbt_idle)
           // Finish charging.
           Serial.println(F("Chg end (0 dV/dt)"));
           chgctl(false);
+          enableBt(last_bt, false);
           state = Idle;
           reason = EndZdv;
         }
@@ -1260,6 +1328,7 @@ void operate(bool chg, unsigned long now, float vbt_idle)
           // Finish charging.
           Serial.println(F("Chg end (-ΔV)"));
           chgctl(false);
+          enableBt(last_bt, false);
           state = Idle;
           reason = EndMdv;
         }
@@ -1271,6 +1340,7 @@ void operate(bool chg, unsigned long now, float vbt_idle)
       // Finish charging.
       Serial.printf(F("Chg end (voltage): v_sma=%.3f\n"), v_sma);
       chgctl(false);
+      enableBt(last_bt, false);
       state = Idle;
       reason = EndVolt;
     }
@@ -1278,6 +1348,7 @@ void operate(bool chg, unsigned long now, float vbt_idle)
       // Finish charging.
       Serial.printf(F("Chg end (time): time=%lu sec\n"), op_time / 1000);
       chgctl(false);
+      enableBt(last_bt, false);
       state = Idle;
       reason = EndTime;
     }
@@ -1287,6 +1358,7 @@ void operate(bool chg, unsigned long now, float vbt_idle)
       // Finish discharging.
       Serial.printf(F("Dis end: v_sma=%.3f\n"), v_sma);
       disctl(false);
+      enableBt(last_bt, false);
       state = Idle;
       reason = EndVolt;
     }
@@ -1332,6 +1404,8 @@ void loop()
         // Pause (dis)charging
         disctl(false);
         chgctl(false);
+        enableBt1(false);
+        enableBt2(false);
         prev_millis = now;
       }
       if (error_count > 5) {
@@ -1445,6 +1519,8 @@ void loop()
       if (checkButtonStatus(1) || checkButtonStatus(2)) { // Chg or Dis button
         // Pause charging
         chgctl(false);
+        enableBt1(false);
+        enableBt2(false);
         state = Idle;
       }
       else if (checkButtonStatus(3)) {  // Mode button
@@ -1460,6 +1536,8 @@ void loop()
       if (checkButtonStatus(1) || checkButtonStatus(2)) { // Chg or Dis button
         // Pause discharging
         disctl(false);
+        enableBt1(false);
+        enableBt2(false);
         state = Idle;
       }
       else if (checkButtonStatus(3)) {  // Mode button
