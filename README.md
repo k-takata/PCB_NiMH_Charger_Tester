@@ -14,7 +14,7 @@ KiCad 10.0
 
 ## 回路図
 
-[![schema](images/schema-rev3.png)](schema-rev3.pdf)
+[![schema](images/schema-rev3.png)](images/schema-rev3.pdf)
 
 
 ## 基板パターン図
