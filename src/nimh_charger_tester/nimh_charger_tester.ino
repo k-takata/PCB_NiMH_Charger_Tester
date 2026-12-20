@@ -201,7 +201,7 @@ void disctl(bool enable)
 // (Estimated sampling time: 2.6 - 5.1 ms)
 float getVddVolt()
 {
-  int32_t raw = analogReadEnh(ADC_VDDDIV10, ADC_ACC_64);
+  int32_t raw = analogReadEnh(ADC_VDDDIV10, ADC_ACC64);
   return raw * vref_2v048 * 10.0f / 262144.0f;
 }
 
