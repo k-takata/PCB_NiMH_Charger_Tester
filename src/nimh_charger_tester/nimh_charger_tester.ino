@@ -120,11 +120,9 @@ enum VoltageSetting { ChgEndV, DisEndV, MdvStartV };
 //////////////////////////////
 
 // If defined, use thermistor instead of MCP9700BT-E/TT
-//#define USE_THERMISTOR
+#define USE_THERMISTOR
 
 #ifdef USE_THERMISTOR
-#include <SHthermistor.h>
-
 // Divider resistors: 51 kΩ
 constexpr float r_temp1 = 51.0f * 1000.0f;
 constexpr float r_temp2 = 51.0f * 1000.0f;
@@ -202,7 +200,7 @@ void disctl(bool enable)
 float getVddVolt()
 {
   int32_t raw = analogReadEnh(ADC_VDDDIV10, ADC_ACC64);
-  return raw * vref_2v048 * 10.0f / 262144.0f;
+  return raw * vref_2v048 * 10.0f / 65536.0f;
 }
 
 // Get BTn voltage
@@ -342,8 +340,8 @@ float getCurrent(bool chg)
 float readThermistorTemperature(int th_num)
 {
   int thermistor_pin = (th_num == 1) ? PIN_VTEMP1 : PIN_VTEMP2;
-  int32_t adc_th_acc = analogReadEnh(thermistor_pin, ADC_ACC_64);
-  int32_t adc_vdd10_acc = analogReadEnh(ADC_VDDDIV10, ADC_ACC_64);
+  int32_t adc_th_acc = analogReadEnh(thermistor_pin, ADC_ACC64);
+  int32_t adc_vdd10_acc = analogReadEnh(ADC_VDDDIV10, ADC_ACC64);
 
   if (analogCheckError(adc_th_acc) || analogCheckError(adc_vdd10_acc)) {
     return -999.0f;
