@@ -343,7 +343,7 @@ float readThermistorTemperature(int th_num)
   int32_t adc_th_acc = analogReadEnh(thermistor_pin, ADC_ACC64);
   int32_t adc_vdd10_acc = analogReadEnh(ADC_VDDDIV10, ADC_ACC64);
 
-  if (analogCheckError(adc_th_acc) || analogCheckError(adc_vdd10_acc)) {
+  if (adc_th_acc < 0 || adc_vdd10_acc < 0) {
     return -999.0f;
   }
 
