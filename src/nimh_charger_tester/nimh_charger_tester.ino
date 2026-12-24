@@ -412,22 +412,14 @@ int checkBtConnection()
 
   enableBt1(false);
   enableBt2(false);
-  delay(10);
-
   pinModeFast(PIN_VBT1, INPUT);
   pinModeFast(PIN_VBT2, INPUT);
 
-  // Get BT1 voltage
-  enableBt1(true);
-  delay(1);
-  float vbt1 = getBtVolt(1, false);
-  enableBt1(false);
+  delay(30);
 
-  // Get BT2 voltage
-  enableBt2(true);
-  delay(1);
+  // Get BT1/2 voltages
+  float vbt1 = getBtVolt(1, false);
   float vbt2 = getBtVolt(2, false);
-  enableBt2(false);
 
   int ret = 0;
   if (vbt1 > BT_HIGH_THRESHOLD || vbt2 > BT_HIGH_THRESHOLD) {
