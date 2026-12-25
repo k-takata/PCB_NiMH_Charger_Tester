@@ -165,15 +165,34 @@ void chgctl(bool enable)
 {
   digitalWriteFast(PIN_CHGCTL, enable ? HIGH : LOW);
 
-  if (!enable) {
-    // Set charging current to 0.0 mA.
-    if (TCA0.SINGLE.CTRLA & TCA_SINGLE_ENABLE_bm) {
-      setChgCurrent(0.0);
-    }
-    else {
-      digitalWriteFast(PIN_PWMCHG, LOW);
-    }
+  if (enable) {
+    enablePwmChg();
   }
+  else {
+    // Set charging current to the maximum to set VFB to 0 V.
+    setDigitalChg(true);
+  }
+}
+
+// Enable PWM output of the PWMCHG pin
+void enablePwmChg()
+{
+  TCA0.SINGLE.CTRLB |= TCA_SINGLE_CMP1EN_bm;
+}
+
+// Disable PWM output of the PWMCHG pin
+void setDigitalChg(bool high)
+{
+  // Set the output level
+  if (high) {
+    PORTD.OUTSET = PIN1_bm;
+  }
+  else {
+    PORTD.OUTCLR = PIN1_bm;
+  }
+
+  // Disable PWM output and enable digital output
+  TCA0.SINGLE.CTRLB &= ~TCA_SINGLE_CMP1EN_bm;
 }
 
 // Discharge control
