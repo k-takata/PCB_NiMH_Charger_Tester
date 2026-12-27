@@ -20590,7 +20590,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1μ"
+		(property "Value" "0.1μ"
 			(at 144.78 82.5499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21346,7 +21346,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1μ"
+		(property "Value" "0.1μ"
 			(at 144.78 137.1599 0)
 			(show_name no)
 			(do_not_autoplace no)

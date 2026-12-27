@@ -28,12 +28,11 @@ KiCad 10.0
 |---------------------------|----|------|------|
 |BT1                        |   1|      |[単3電池ボックス](https://akizukidenshi.com/catalog/g/g100308/)|
 |BT2                        |   1|      |[単4電池ボックス](https://akizukidenshi.com/catalog/g/g102670/)|
-|C1, C5, C8, C10, C13       |   5|0.1μF|MLCC, 1608M|
+|C1, C5, C7-C10, C13        |   7|0.1μF|MLCC, 1608M|
 |C11, C12 (\*1)             |   2|0.1μF|MLCC, 1608M、温度センサー用|
 |C2                         |   1|100μF|電解コンデンサー φ6.3|
 |C3, C4                     |   2| 10μF|MLCC, 1608M|
 |C6                         |   1| 22μF|MLCC, 2012M|
-|C7, C9                     |   2|  1μF|MLCC, 1608M|
 |D1                         |   1|1N5819WS|ショットキーダイオード、≧1A、SOD-323|
 |D2                         |   1|1N4148WS|小信号ダイオード、SOD-323|
 |D3                         |   1|[OS5REA51A5A](https://akizukidenshi.com/catalog/g/g114209/)|赤色LED (ミルキーレンズ)、充電表示LED|
