@@ -70,29 +70,27 @@ constexpr int baseline_Anonymous_Pro8pt = 11;
 //////////////////////////////
 // Calibration settings
 
-// Actual voltage of TP1 (VREFA, TL431). Ideally, 2.495 V.
-const float vrefa_calib = 2.483;  // Rev.1 #1, Rev.2 #2
-//const float vrefa_calib = 2.474;  // Rev.2 #1
-//const float vrefa_calib = 2.480;  // Rev.2 #3
-
-// Actual voltage of the internal 2.048 V reference.
-const float vref_2v048 = 2.048f;
-
-// Load resistor for charging: 10 Ω
-//const float r_charge = 10.0;
-// Load resistor for discharging: 1 Ω
-//const float r_discharge = 1.0;
+// Expected voltage of the internal reference.
+constexpr float vref_internal = 4.096f;
+// Actual voltage of the internal reference. (Default: vref_internal)
+// To calibrate this, measure a battery voltage by a voltmeter and this program.
+// Then, update the value by multiplying ((voltmeter value) / (program value)).
+constexpr float vref_calib = vref_internal * 1.287f / 1.292f;
+// VDDDIV10 scale (Default: 10.0f)
+// To calibrate this, measure VDD by a voltmeter and this program after updated vref_calib.
+// Then, update the value by multiplying ((voltmeter value) / (program value)).
+constexpr float vdddiv10_scale = 10.0f * 5.09f / 5.15f;
 
 // Vchg scale: 200 mA/V (0.5Ω * 10 = 5.0 V/A)
-const float vchg_scale = 200.0f;
+constexpr float vchg_scale = 200.0f;
 // Vdis scale: 500 mA/V (0.5Ω * 4 = 2.0 V/A)
-const float vdis_scale = 500.0f;
+constexpr float vdis_scale = 500.0f;
 
 // Charge ending voltage at 25 ℃ (when -ΔV detection doesn't work).
 // Assuming -3 mV/K coef.
-const float v_charge_end_default = 1.53;
+constexpr float v_charge_end_default = 1.53;
 // Discharge ending voltage.
-const float v_discharge_end_default = 1.00;
+constexpr float v_discharge_end_default = 1.00;
 
 #define V_CHARGE_END_MAX  1.60
 #define V_CHARGE_END_MIN  1.30
@@ -100,13 +98,13 @@ const float v_discharge_end_default = 1.00;
 #define V_DISCHARGE_END_MIN  0.90
 
 // Default -ΔV detection start voltage
-const float v_mdv_start_default = 1.44;
+constexpr float v_mdv_start_default = 1.44;
 
 #define V_MDV_START_MAX 1.55
 #define V_MDV_START_MIN 1.35
 
 // -ΔV threshold voltage
-const float mdv_threshold = 0.004;
+constexpr float mdv_threshold = 0.004;
 
 #define MDV_COUNT 20
 
@@ -124,8 +122,8 @@ enum VoltageSetting { ChgEndV, DisEndV, MdvStartV };
 
 #ifdef USE_THERMISTOR
 // Divider resistors: 51 kΩ
-constexpr float r_temp1 = 51.0f * 1000.0f;
-constexpr float r_temp2 = 51.0f * 1000.0f;
+constexpr float r_temp1 = 51.03f * 1000.0f;
+constexpr float r_temp2 = 50.99f * 1000.0f;
 
 // Steinhart-Hart coefficients based on NCU03XH103F60RL's official R-T table (0℃, 30℃, 60℃).
 // https://pim.murata.com/ja-jp/pim/details/?partNum=NCU03XH103F60RL
@@ -170,6 +168,7 @@ void chgctl(bool enable)
   }
   else {
     // Set charging current to the maximum to set VFB to 0 V.
+    // The actual current will be stopped because TPS562200 is disabled.
     setDigitalChg(true);
   }
 }
@@ -214,12 +213,19 @@ void disctl(bool enable)
 
 // Voltage functions
 
+static float last_vdd = 0.0f;
 // Calculate the Vdd voltage
 // (Estimated sampling time: 2.6 - 5.1 ms)
 float getVddVolt()
 {
   int32_t raw = analogReadEnh(ADC_VDDDIV10, ADC_ACC64);
-  return raw * vref_2v048 * 10.0f / 65536.0f;
+  last_vdd = raw * vref_calib * vdddiv10_scale / 65536.0f;
+  return last_vdd;
+}
+
+float getLastVddVolt()
+{
+  return last_vdd;
 }
 
 // Get BTn voltage
@@ -227,11 +233,11 @@ float getBtVolt(int bt, bool hires=true)
 {
   if (hires) {
     int vbt = analogReadEnh(PIN_VBT1 + bt - 1, 15);
-    return vbt * vref_2v048 / 32768.0f;
+    return vbt * vref_calib / 32768.0f;
   }
   else {
     int vbt = analogRead(PIN_VBT1 + bt - 1);
-    return vbt * vref_2v048 / 4096.0f;
+    return vbt * vref_calib / 4096.0f;
   }
 }
 
@@ -301,20 +307,21 @@ void setPwmDis(int val)
 // minimum precision: Vdd / (PWM_MAX_VAL + 1) * vchg_scale = 5.0 / 1024 * 200 = 0.9766 mA
 void setChgCurrent(float ma)
 {
-  float vdd = getVddVolt();
+  float vdd = getLastVddVolt();
   float v = ma / vchg_scale;
   int val = int(round(PWM_MAX_VAL * v / vdd));
   setPwmChg(val);
+  //Serial.printf(F("Chg curr: %f, Vdd: %f, PWM_CHG %d\n"), ma, vdd, val);
 }
 
 // Get charging current in mA
 float getChgCurrent()
 {
 #ifdef PIN_VCHG
-  return (vref_2v048 * analogReadEnh(PIN_VDIS, 15) / 32768.0f) * vchg_scale;
+  return (vref_calib * analogReadEnh(PIN_VCHG, 15) / 32768.0f) * vchg_scale;
 #else
   // FIXME
-  float vdd = getVddVolt();
+  float vdd = getLastVddVolt();
   return (vdd - last_pwm_chg * vdd / PWM_MAX_VAL) / r_charge * 1000.0;
 #endif
 }
@@ -323,7 +330,7 @@ float getChgCurrent()
 // minimum precision: Vdd / (PWM_MAX_VAL + 1) * vdis_scale = 5.0 / 1024 * 500 = 2.44 mA
 void setDisCurrent(float ma)
 {
-  float vdd = getVddVolt();
+  float vdd = getLastVddVolt();
   float v = ma / vdis_scale;
   int val = int(round(PWM_MAX_VAL * v / vdd));
   setPwmDis(val);
@@ -333,10 +340,10 @@ void setDisCurrent(float ma)
 float getDisCurrent()
 {
 #ifdef PIN_VDIS
-  return (vref_2v048 * analogReadEnh(PIN_VDIS, 15) / 32768.0f) * vdis_scale;
+  return (vref_calib * analogReadEnh(PIN_VDIS, 15) / 32768.0f) * vdis_scale;
 #else
   // FIXME
-  float vdd = getVddVolt();
+  float vdd = getLastVddVolt();
   return last_pwm_dis * vdd / PWM_MAX_VAL / r_discharge * 1000.0;
 #endif
 }
@@ -366,7 +373,7 @@ float readThermistorTemperature(int th_num)
     return -999.0f;
   }
 
-  float v_dd_ratio = 10.0f * (float)adc_vdd10_acc;
+  float v_dd_ratio = vdddiv10_scale * (float)adc_vdd10_acc;
   if (v_dd_ratio <= (float)adc_th_acc) {
     return -999.0f;
   }
@@ -389,7 +396,7 @@ float getTemp1()
   // Offset: 500 mV at 0 ℃, Coef: 10.0 mV/℃
   // V = 0.5 + 0.01 T  ->  T = 100 V - 50
   int vtemp = analogReadEnh(PIN_VTEMP1, 14);
-  return vtemp * vref_2v048 / 40.96 / 4 - 50.0;
+  return vtemp * vref_calib / 40.96 / 4 - 50.0;
 #endif
 }
 
@@ -400,7 +407,7 @@ float getTemp2()
   return readThermistorTemperature(2);
 #else
   int vtemp = analogReadEnh(PIN_VTEMP2, 14);
-  return vtemp * vref_2v048 / 40.96 / 4 - 50.0;
+  return vtemp * vref_calib / 40.96 / 4 - 50.0;
 #endif
 }
 
@@ -431,10 +438,15 @@ int checkBtConnection()
 
   enableBt1(false);
   enableBt2(false);
+
+  // Discharge C6 through Q1
+  setDisCurrent(500.0f);
+  delay(3);
+  setDisCurrent(0.0f);
+
+  delay(5);
   pinModeFast(PIN_VBT1, INPUT);
   pinModeFast(PIN_VBT2, INPUT);
-
-  delay(30);
 
   // Get BT1/2 voltages
   float vbt1 = getBtVolt(1, false);
@@ -473,13 +485,14 @@ void setup()
   pinModeFast(PIN_SW2, INPUT_PULLUP);
   pinModeFast(PIN_SW3, INPUT_PULLUP);
 
-  analogReference(INTERNAL2V048);
+  analogReference(INTERNAL4V096);
   analogReadResolution(12);
   analogSampleDuration(64);
   // Disable digital input buffers (reduce leak current and noise)
   PORTC.PIN0CTRL = PORT_ISC_INPUT_DISABLE_gc;
 
   initPwm();
+  getVddVolt();
 
   Serial.begin(115200);
 
@@ -649,6 +662,7 @@ void storeLogData(unsigned long time, float vbt, float res, float temp, float ca
     return;
   }
   if (log_idx == 0) {
+    // Set log_res_scale from the first datum.
     if (res < 5.0) {
       // Assuming max resistance < 20 Ω, use a higher resolution.
       log_res_scale = 200.0;
@@ -1245,6 +1259,10 @@ void startOperation(bool chg)
 // Main operation for charging/discharging
 void operate(bool chg, unsigned long now, float vbt_idle)
 {
+  float temp1 = getTemp1();
+  float temp2 = getTemp2();
+  setCurrent(chg, last_bt);
+  delay(10);  // Wait PWM stabilization
   if (chg) {
     chgctl(true);
   }
@@ -1252,7 +1270,6 @@ void operate(bool chg, unsigned long now, float vbt_idle)
     disctl(true);
   }
   enableBt(last_bt, true);
-  setCurrent(chg, last_bt);
   unsigned long t = millis();
   unsigned long skip = t - now;
   cap_mas += (t - prev_millis - skip) / 1000.0 * prev_curr;
@@ -1260,12 +1277,10 @@ void operate(bool chg, unsigned long now, float vbt_idle)
   skip_total += skip;
   prev_millis = t;
 
-  delay((chg) ? 20 : 100);
+  delay(10);
   float vbt_now = getBtVolt(last_bt);
   float curr = getCurrent(chg);
   float res = calcBtInternalRes(chg, vbt_idle, vbt_now, curr);
-  float temp1 = getTemp1();
-  float temp2 = getTemp2();
 #ifdef USE_TEMP2
   float temp_now = temp2;
 #else
@@ -1390,7 +1405,9 @@ void loop()
   if (now - last_bt_millis > 1000) {
     static State save_state = Idle;
 
-    //Serial.printf("Vdd: %.3f V, Vbt1: %.3f V, Vbt2: %.3f V, Temp1: %.2f C, Temp2: %.2f C\n", getVddVolt(), getBtVolt(1), getBtVolt(2), getTemp1(), getTemp2());
+    getVddVolt();
+
+    //Serial.printf("Vdd: %.3f V, Vbt1: %.3f V, Vbt2: %.3f V, Temp1: %.2f C, Temp2: %.2f C\n", getLastVddVolt(), getBtVolt(1), getBtVolt(2), getTemp1(), getTemp2());
     int bt = checkBtConnection();
     if (bt == 1 || bt == 2) {
       if ((error_count > 0) && (save_state != Idle)) {
@@ -1447,7 +1464,7 @@ void loop()
     }
     if (disp_mode != Graph) {
       // Show Vdd and battery status
-      display.printf(F("Vdd: %5.3f V\n"), getVddVolt());
+      display.printf(F("Vdd: %5.3f V\n"), getLastVddVolt());
       if (last_bt == 1 || last_bt == 2) {
         display.printf(F("BT%d: %5.3f V\n"), last_bt, vbt_idle);
       }
