@@ -1,4 +1,4 @@
-# NiMH充電器&測定器 (NiMH Charger & Tester) (Rev. 3)
+# NiMH充電器&測定器 (NiMH Charger & Tester) (Rev. 4)
 
 ## 概要
 
@@ -14,12 +14,12 @@ KiCad 10.0
 
 ## 回路図
 
-[![schema](images/schema-rev3.png)](images/schema-rev3.pdf)
+[![schema](images/schema-rev4.png)](images/schema-rev4.pdf)
 
 
 ## 基板パターン図
 
-![PCB pattern](images/pcb-pattern-rev3.png)
+![PCB pattern](images/pcb-pattern-rev4.png)
 
 
 ## 部品表
@@ -45,11 +45,11 @@ KiCad 10.0
 |J4                         |   1|      |[ロープロファイルピンソケット](https://akizukidenshi.com/catalog/g/g100661/) 1x4、OLED接続用|
 |L1                         |   1|[DFE322512F-4R7M](https://akizukidenshi.com/catalog/g/g114978/)|4.7μH、≧1.5A、3225M|
 |Q1                         |   1|[MTA100N10KRI3](https://akizukidenshi.com/catalog/g/g115847/)|NchパワーMOSFET 100V 10A、TO-251|
-|Q2, Q3                     |   2|[SSM3J332R](https://akizukidenshi.com/catalog/g/g115985/)|PchパワーMOSFET、1.8V駆動、SOT-23|
+|Q2, Q3                     |   2|AO3400A|NchパワーMOSFET、SOT-23|
 |R1, R2                     |   2|5.1kΩ|1608M|
 |R3, R4                     |   2|4.7kΩ|1608M|
 |R5, R6 (\*1)               |   2|51kΩ 1%|1608M、温度センサー用|
-|R7                         |   1|  1kΩ|1608M|
+|(R7) (\*5)                 |   1|  1kΩ|1608M、取り付け不要|
 |R8 (\*3)                   |   1| 22kΩ|1608M、充電表示LED電流制限用 (4.7kΩ～47kΩ)|
 |R9 (\*3)                   |   1| 47kΩ|1608M、放電表示LED電流制限用 (4.7kΩ～47kΩ)|
 |R12, R15, R16, R19, R24, R27|  6| 10kΩ|1608M|
@@ -63,14 +63,15 @@ KiCad 10.0
 |R21-R23, R25, R26          |   5|100kΩ|1608M|
 |R_dis_sense1               |   1| 0.5Ω 1%|2W、スルーホール(DIN0614)または6332M、放電電流センス用|
 |R_sense1, R_sense2 (\*4)   |   2|   1Ω 1%|1/4W、スルーホール(DIN0207)または3216M、充電電流センス用|
+|R_sense3 (\*4)             |   1| 0.5Ω 1%|1/2W、6332M、充電電流センス用|
 |SW1                        |   1|[DTS-63-N-V-RED](https://akizukidenshi.com/catalog/g/g103646/)|タクトスイッチ (赤色)|
 |SW2                        |   1|[DTS-63-N-V-GRN](https://akizukidenshi.com/catalog/g/g103651/)|タクトスイッチ (緑色)|
 |SW3                        |   1|[DTS-63-N-V-BLU](https://akizukidenshi.com/catalog/g/g103649/)|タクトスイッチ (水色)|
 |TH1, TH2 (\*1)             |   2|[NCU03XH103F60RL](https://akizukidenshi.com/catalog/g/g131684/)|NTCサーミスター、1005M|
 |U1                         |   1|[AVR64DD28-I/SP](https://akizukidenshi.com/catalog/g/g118314/)|AVRマイコン|
 |U2, U3 (\*1)               |   2|[MCP9700BT-E/TT](https://akizukidenshi.com/catalog/g/g130948/)|温度センサーIC、SOT-23|
-|U4 (\*5)                   |   1|[TL431](https://akizukidenshi.com/catalog/g/g112018/)|シャントレギュレーター 2.495V、TO-92|
-|U5 (\*5)                   |   1|TL431DBZ|シャントレギュレーター 2.495V、SOT-23|
+|(U4) (\*5)                 |   1|[TL431](https://akizukidenshi.com/catalog/g/g112018/)|シャントレギュレーター 2.495V、TO-92、取り付け不要|
+|(U5) (\*5)                 |   1|TL431DBZ|シャントレギュレーター 2.495V、SOT-23、取り付け不要|
 |U6                         |   1|[TPS562200](https://www.ti.com/product/ja-jp/TPS562200)|同期整流降圧コンバータ、SOT-23-6|
 |U7                         |   1|[MCP6004-I/SL](https://www.microchip.com/en-us/product/mcp6004)|4回路入入出力フルスイングオペアンプ、SOIC-14|
 
@@ -78,8 +79,13 @@ KiCad 10.0
 * (\*1) 温度センサーは、サーミスターかセンサーICのどちらかを選択します。C11, C12, R5, R6はサーミスターを選択した場合のみ取り付けます。
 * (\*2) 電源供給用か通常コネクターかは、部品の入手状況や実装難易度を考慮してどちらかを選択します。電源供給用を選択した場合は、基板から少しはみ出す状態で取り付けることになります。通常コネクターを選択した場合は、電源供給用のランドとコネクター本体がショートしないようにポリイミドテープ等で絶縁する必要があります。
 * (\*3) LEDの明るさを変えたい場合は適宜値を変更します。ここでは暗めに設定しています。
-* (\*4) 1Ω 1/4Wを2本使うか、0.5Ω 1/2Wを1本使用します。
-* (\*5) TL431は、U4 (TO-92パッケージ) またはU5 (SOT-23パッケージ) のどちらかを選択します。U5には、ピン配置の異なるTL432DBZも使用可能です。
+* (\*4) 1Ω 1/4Wを2本使うか、0.5Ω 1/2Wを1本使用します。例えば以下のような組み合わせが可能です。
+  - 1Ω 1/4Wのスルーホール抵抗をR_sense1, R_sense2に付ける。
+  - 1Ω 1/4W 3216MのSMD抵抗をR_sense1, R_sense2に付ける。
+  - 0.5Ω 1/2Wのスルーホール抵抗をR_sense1に付ける。
+  - 0.5Ω 1Wのスルーホール抵抗(DIN0411)をR_sense1とR_sense2の外側の穴にまたがるように付ける。
+  - 0.5Ω 1W 6332MのSMD抵抗をR_sense1とR_sense2の内側のランドにまたがるように付ける。
+* (\*5) R7, U4, U5は取り付け不要です。(取り付ける場合は、TL431は、U4 (TO-92パッケージ) またはU5 (SOT-23パッケージ) のどちらかを選択します。U5には、ピン配置の異なるTL432DBZも使用可能です。)
 
 
 ## 作成
@@ -96,6 +102,14 @@ Rev. 1
 
 ## 変更履歴
 
+### Rev. 4
+
+Rev. 4での変更点は以下の通りです。
+
+* 電池の電圧が下がると放電電流が少なくなる問題があったため、Q2,3をPch MOSFET (SSM3J332R)からNch MOSFET (AO3400A)に変更。これに合わせて、R22,25をプルアップからプルダウンに変更。
+* 充電電流センス抵抗に6332Mサイズを使用可能にした。
+* R7, U4, U5を取り付け不要に変更。
+
 ### Rev. 3
 
 Rev. 3での変更点は以下の通りです。
@@ -105,13 +119,14 @@ Rev. 3での変更点は以下の通りです。
   - 電流センス抵抗の値は小さめにして、オペアンプで増幅するように変更。
   - ブリッジダイオードを使った単3単4自動判別を、Pch MOSFETによるハイサイドスイッチに変更。
   - 安全のため、電池にもリセッタブルヒューズを追加。
-* スルーホール部品の大半をSMDに変更。
+* スルーホール部品の大半をSMDに変更。(PCBAを考慮)
 * 温度センサーにサーミスターを使えるように変更。
 * いくつかの専用フットプリントを作成。
   - 電源供給用/通常版選択式USBコネクター
   - SSD1306 OLED
   - スルーホール/SMD選択式抵抗
   - 不要なネジ固定穴を削除した単3電池ボックス
+* I2Cのプルアップ抵抗を10kΩから4.7kΩに変更。
 * KiCadを9.0から10.0に更新。
 
 ### Rev. 2

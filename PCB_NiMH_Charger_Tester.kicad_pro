@@ -94,7 +94,15 @@
           ""
         ],
         [
+          "courtyards_overlap|94786247|39145000|8d958450-458e-48fb-80a2-8fec78578253|e624a8ed-6dad-41b3-a261-ed557938cb31",
+          ""
+        ],
+        [
           "courtyards_overlap|95975000|80625000|7d115fe2-b730-45d6-9c98-804f796f2b08|d17d381d-c7b4-4eb3-b94f-555f5c0a8243",
+          ""
+        ],
+        [
+          "courtyards_overlap|98835000|39145000|472a6639-fddf-496a-8bcc-702652dd177e|e624a8ed-6dad-41b3-a261-ed557938cb31",
           ""
         ],
         [
@@ -111,6 +119,26 @@
         ],
         [
           "hole_clearance|56487200|41910000|34a41781-a26f-4628-9ee1-d6481e51aa4f|6ca2532d-ae1e-4ba7-a507-5753a1466e3c",
+          ""
+        ],
+        [
+          "silk_over_copper|100873336|39730000|d2d8dfdb-b95e-4981-84ac-a389ec68d2ce|963b0c70-d117-4240-b719-76260066e9aa",
+          ""
+        ],
+        [
+          "silk_over_copper|100873336|41550000|d262b9b7-f27f-43d5-bc9b-8868bd805198|963b0c70-d117-4240-b719-76260066e9aa",
+          ""
+        ],
+        [
+          "silk_over_copper|100903000|41884415|05fca29d-5ce6-4b6d-8f52-f1c74f1af838|963b0c70-d117-4240-b719-76260066e9aa",
+          ""
+        ],
+        [
+          "silk_over_copper|94253000|39730000|68dbab27-ddd7-4e34-b4fb-2d01fd26cad9|81049b0f-7164-4f64-8ef0-c169a0e7033f",
+          ""
+        ],
+        [
+          "silk_over_copper|94253000|41550000|54cd56f6-619c-4248-a539-5ab3326c38ed|81049b0f-7164-4f64-8ef0-c169a0e7033f",
           ""
         ],
         [
@@ -313,7 +341,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "3"
+      "sch_revision": "4"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -802,7 +830,7 @@
         "uuid": "d20e9c0c-3c6f-4c5b-a7e9-4a9116696809"
       }
     ],
-    "used_designators": "#FLG8-9,#PWR8-60,BT3,BT8-9,C7-17,D1,D6,D8-11,F3-4,F8-10,H8-11,J8-11,L8,Q5-6,Q8-10,R8-34,R_dis_sense8,R_sense1-4,R_sense8-9,SW8-10,TH1-2,TH8-9,TP8-10,U2,U7-14",
+    "used_designators": "#FLG8-9,#PWR8-61,BT3,BT8-9,C7-17,D1,D6,D8-11,F3-4,F8-10,H8-11,J8-11,L8,Q3-6,Q8-10,R8-34,R_dis_sense8,R_sense1-4,R_sense8-9,SW8-10,TH1-2,TH8-9,TP8-10,U2,U7-14",
     "variants": []
   },
   "sheets": [

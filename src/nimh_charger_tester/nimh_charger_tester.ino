@@ -139,12 +139,12 @@ constexpr float SH_C = 0.00000021342851f;
 // Battery enable/disable
 void enableBt1(bool enable)
 {
-  digitalWriteFast(PIN_BT1CTL, enable ? LOW : HIGH);
+  digitalWriteFast(PIN_BT1CTL, enable ? HIGH : LOW);
 }
 
 void enableBt2(bool enable)
 {
-  digitalWriteFast(PIN_BT2CTL, enable ? LOW : HIGH);
+  digitalWriteFast(PIN_BT2CTL, enable ? HIGH : LOW);
 }
 
 void enableBt(int bt, bool enable)
@@ -440,9 +440,9 @@ int checkBtConnection()
   enableBt2(false);
 
   // Discharge C6 through Q1
-  setDisCurrent(500.0f);
-  delay(3);
-  setDisCurrent(0.0f);
+  //setDisCurrent(500.0f);
+  //delay(3);
+  //setDisCurrent(0.0f);
 
   delay(5);
   pinModeFast(PIN_VBT1, INPUT);
@@ -1273,6 +1273,7 @@ void operate(bool chg, unsigned long now, float vbt_idle)
   unsigned long t = millis();
   unsigned long skip = t - now;
   cap_mas += (t - prev_millis - skip) / 1000.0 * prev_curr;
+  //Serial.printf(F("Skipped: %d ms\n"), skip);
   int cap = int(cap_mas / 3600.0);
   skip_total += skip;
   prev_millis = t;
@@ -1405,10 +1406,10 @@ void loop()
   if (now - last_bt_millis > 1000) {
     static State save_state = Idle;
 
-    getVddVolt();
-
-    //Serial.printf("Vdd: %.3f V, Vbt1: %.3f V, Vbt2: %.3f V, Temp1: %.2f C, Temp2: %.2f C\n", getLastVddVolt(), getBtVolt(1), getBtVolt(2), getTemp1(), getTemp2());
     int bt = checkBtConnection();
+    getVddVolt();
+    //Serial.printf("Vdd: %.3f V, Vbt1: %.3f V, Vbt2: %.3f V, Temp1: %.2f C, Temp2: %.2f C\n", getLastVddVolt(), getBtVolt(1), getBtVolt(2), getTemp1(), getTemp2());
+
     if (bt == 1 || bt == 2) {
       if ((error_count > 0) && (save_state != Idle)) {
         // Recover from battery connection error
@@ -1459,7 +1460,7 @@ void loop()
       display.setCursor(0, baseline_Anonymous_Pro8pt);   // Set baseline
     }
     if (last_bt == 1 || last_bt == 2) {
-      delay(10);
+      delay((state == Discharging) ? 100 : 10);
       vbt_idle = getBtVolt(last_bt);
     }
     if (disp_mode != Graph) {
