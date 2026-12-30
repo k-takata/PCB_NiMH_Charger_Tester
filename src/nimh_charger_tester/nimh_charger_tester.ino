@@ -73,11 +73,11 @@ constexpr int baseline_Anonymous_Pro8pt = 11;
 // Expected voltage of the internal reference.
 constexpr float vref_internal = 4.096f;
 // Actual voltage of the internal reference. (Default: vref_internal)
-// To calibrate this, measure a battery voltage by a voltmeter and this program.
+// To calibrate this, measure a battery voltage with a voltmeter and this program.
 // Then, update the value by multiplying ((voltmeter value) / (program value)).
 constexpr float vref_calib = vref_internal * 1.287f / 1.292f;
 // VDDDIV10 scale (Default: 10.0f)
-// To calibrate this, measure VDD by a voltmeter and this program after updated vref_calib.
+// To calibrate this, measure VDD with a voltmeter and this program after updating vref_calib.
 // Then, update the value by multiplying ((voltmeter value) / (program value)).
 constexpr float vdddiv10_scale = 10.0f * 5.09f / 5.15f;
 
@@ -468,7 +468,7 @@ void setup()
   analogReference(INTERNAL4V096);
   analogReadResolution(12);
   analogSampleDuration(64);
-  // Disable digital input buffers (reduce leak current and noise)
+  // Disable digital input buffers (reduce leakage current and noise)
   PORTC.PIN0CTRL = PORT_ISC_INPUT_DISABLE_gc;
 
   initPwm();
@@ -847,7 +847,7 @@ float getBtInternalResDis(int bt, int curr_level=1)
 // Calculate battery's internal resistance on (dis)charging
 // param:
 //    chg: true: charging, false: discharging
-//    vbt_idle [V]: Battery voltage on idle
+//    vbt_idle [V]: Battery voltage at idle
 //    vbt_now [V]: Battery voltage on (dis)charging
 //    curr [mA]: (Dis)charging current
 float calcBtInternalRes(bool chg, float vbt_idle, float vbt_now, float curr)
@@ -1382,7 +1382,7 @@ void loop()
 
   bool disp = false;
   unsigned long now = millis();
-  // Check battery status every second. Also, update display at the same time.
+  // Check battery status every second. Also, update the display at the same time.
   if (now - last_bt_millis > 1000) {
     static State save_state = Idle;
 
