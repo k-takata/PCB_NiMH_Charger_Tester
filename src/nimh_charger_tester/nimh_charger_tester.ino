@@ -1261,6 +1261,9 @@ void operate(bool chg, unsigned long now, float vbt_idle)
   delay(10);
   float vbt_now = getBtVolt(last_bt);
   float curr = getCurrent(chg);
+  if (chg) {
+    vbt_now -= curr / vchg_scale / 10.0f;
+  }
   float res = calcBtInternalRes(chg, vbt_idle, vbt_now, curr);
 #ifdef USE_TEMP2
   float temp_now = temp2;
